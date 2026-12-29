@@ -1,4 +1,4 @@
-# tensformats-python
+# tensformats
 
 Open language models from Python, and get at every tensor in them as a NumPy array.
 
