@@ -1,0 +1,39 @@
+# The Python package: built by maturin from the Rust crate in this directory (Cargo.toml) and the Python code in
+# python/tensformats/. `make develop` builds it into the virtual environment .venv; `maturin build --release` makes a
+# wheel. The wheels are abi3: one wheel serves every CPython from 3.10 on.
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "tensformats"
+dynamic = ["version"]
+description = "Open language models from Python: every tensor of a Hugging Face folder, a safetensors file or a GGUF file as a NumPy array, read when you ask for it."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Nick Reynolds (goldnode)" }]
+license = "MIT OR Apache-2.0"
+# THIRD-PARTY-LICENSES.txt: the notices of the Rust crates compiled into the wheels (tools/third_party.py).
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD-PARTY-LICENSES.txt"]
+dependencies = ["numpy>=1.23"]
+keywords = ["gguf", "safetensors", "llm", "numpy", "huggingface"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Repository = "https://github.com/tenslib/tensformats-python"
+Changelog = "https://github.com/tenslib/tensformats-python/blob/main/CHANGELOG.md"
+"goldnode's models" = "https://huggingface.co/goldnode"
+
+[project.optional-dependencies]
+test = ["pytest", "tensmath"]
+
+[tool.maturin]
+python-source = "python"
+module-name = "tensformats._native"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

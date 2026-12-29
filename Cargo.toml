@@ -1,0 +1,28 @@
+[package]
+name = "tensformats-python"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "tensformats for Python: a model's tensors as NumPy arrays."
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+tensformats = "0.4.1"
+tensmath = "0.2.0"
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
+numpy = "0.30"
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+missing_safety_doc = "deny"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
